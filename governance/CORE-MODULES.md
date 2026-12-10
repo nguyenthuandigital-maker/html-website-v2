@@ -65,6 +65,38 @@ Core bố cục bắt buộc đánh dấu bằng comment HTML ở đầu và cu�
 
 `v1`, `v2`... tăng lên mỗi lần sửa nội dung/cấu trúc bên trong (không tăng khi chỉ đổi dữ liệu như số điện thoại từng site).
 
+### Vùng dữ liệu riêng từng site (SLOT)
+
+Nhiều Core có phần **cấu trúc giống nhau** (bố cục, class CSS) nhưng **dữ liệu khác nhau** mỗi site (SĐT, địa chỉ, tên công ty, link mạng xã hội...). Dùng `<!-- SLOT:tên -->...<!-- /SLOT:tên -->` để đánh dấu vùng dữ liệu riêng:
+
+```html
+<!-- CORE:footer v1 -->
+<footer class="site-footer">
+  <div class="footer-contact">
+    <!-- SLOT:phone --><a href="tel:0931423233">0931.423.233</a><!-- /SLOT:phone -->
+    <!-- SLOT:address -->28/18 Phạm Quý Thích, Tân Quý, Tân Phú<!-- /SLOT:address -->
+  </div>
+  <div class="footer-links">...</div>
+</footer>
+<!-- /CORE:footer -->
+```
+
+Kiểm Q31 sẽ **bỏ qua nội dung bên trong SLOT** khi so khớp — chỉ so cấu trúc HTML bên ngoài. Nhờ vậy:
+- Footer site A có SĐT khác site B → vẫn PASS (cấu trúc giống)
+- Footer site A bị xóa mất một `<div>` → FAIL (cấu trúc lệch)
+
+### Rủi ro đã biết và cách phòng
+
+| # | Tình huống | Mức | Cách phòng đã có |
+| --- | --- | --- | --- |
+| R1 | Gõ nhầm Core ID (`foter` thay vì `footer`) | CAO | Q31 FAIL nếu ID không có trong REGISTRY.md (thay vì im lặng bỏ qua) |
+| R2 | Core nội dung (schema.md) không có kiểm tự động | CAO | Chưa giải quyết — cần kiểm thủ công (ĐỌC). Khi mở Runtime có thể viết kiểm schema |
+| R3 | Quên ghi bảng "Dùng ở" → sót trang khi sửa Core | CAO | Q31 cảnh báo khi trang dùng Core mà tên tệp không xuất hiện trong REGISTRY.md |
+| R4 | Dữ liệu riêng site (SĐT, địa chỉ) khác source gốc | CAO | Dùng `<!-- SLOT:tên -->` đánh dấu — Q31 chỉ so cấu trúc, bỏ qua slot |
+| R5 | PO gọi tên mới không khớp alias nào | TB | AI hỏi lại PO; sau đó bổ sung alias vào REGISTRY.md |
+| R6 | Sửa Core gốc mà quên tăng version | TB | Kiểm thủ công; đưa vào Tự kiểm của `html-build` |
+| R7 | Whitespace/indent khác giữa source và trang | TB | Q31 strip() trước khi so; nếu vẫn lệch do format thì chuẩn hoá lại source |
+
 ## 5. Quy trình sửa một Core dùng chung (Footer, Header...)
 
 1. PO yêu cầu chỉnh — bằng bất kỳ cách nào trong ba cách:

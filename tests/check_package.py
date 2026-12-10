@@ -63,9 +63,24 @@ CORE_GROUP_MAP = {
     "latest-articles": "section",
 }
 
+SLOT_RE = re.compile(r"<!--\s*SLOT:(\S+)\s*-->.*?<!--\s*/SLOT:\1\s*-->", re.S)
+
+def _core_lib():
+    return os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "core")
+
+def _all_registered_ids():
+    """Đọc REGISTRY.md lấy danh sách Core ID đã đăng ký."""
+    reg = os.path.join(_core_lib(), "REGISTRY.md")
+    if not os.path.isfile(reg): return set()
+    ids = set()
+    for line in open(reg, encoding="utf-8"):
+        m = re.match(r"\|\s*`(\S+)`\s*\|", line)
+        if m: ids.add(m.group(1))
+    return ids
+
 def find_core_source(core_id):
     """Tìm source.html của Core trong library/core/. Trả None nếu chưa có."""
-    lib = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "core")
+    lib = _core_lib()
     group = CORE_GROUP_MAP.get(core_id)
     if group:
         path = os.path.join(lib, group, core_id, "source.html")
@@ -76,26 +91,54 @@ def find_core_source(core_id):
             return os.path.join(d, "source.html")
     return None
 
+def _strip_slots(html):
+    """Xóa nội dung bên trong <!-- SLOT:xxx -->...<!-- /SLOT:xxx --> chỉ giữ marker,
+    để so cấu trúc Core mà bỏ qua dữ liệu riêng từng site (SĐT, địa chỉ...)."""
+    return SLOT_RE.sub(lambda m: f"<!-- SLOT:{m.group(1)} --><!-- /SLOT:{m.group(1)} -->", html)
+
 def check_core_blocks(root, htmls, put):
-    """Q31: so khớp từng khối CORE trên trang với bản gốc."""
+    """Q31: so khớp từng khối CORE trên trang với bản gốc.
+    - Lỗ hổng 1 (typo Core ID): FAIL nếu ID không có trong REGISTRY.md
+    - Lỗ hổng 3 (quên "Dùng ở"): cảnh báo nếu trang dùng Core mà REGISTRY.md không liệt kê
+    - Lỗ hổng 4 (dữ liệu riêng site): dùng <!-- SLOT:xxx --> đánh dấu vùng dữ liệu riêng,
+      so cấu trúc sau khi strip slot — dữ liệu khác nhau không gây FAIL
+    """
+    registered = _all_registered_ids()
     found_any = False
+    pages_using_core = {}  # core_id -> [file, ...]
     for f in htmls:
         raw = open(os.path.join(root, f), encoding="utf-8").read()
         for m in CORE_RE.finditer(raw):
             found_any = True
             cid, ver, body = m.group(1), m.group(2), m.group(3)
+            pages_using_core.setdefault(cid, []).append(f)
+            # Lỗ hổng 1: Core ID gõ nhầm → FAIL thay vì im lặng
+            if registered and cid not in registered:
+                put("Q31", False, f"{f}: CORE:{cid} không có trong REGISTRY.md — có thể gõ nhầm ID?")
+                continue
             src_path = find_core_source(cid)
             if not src_path:
                 put("Q31", True, f"{f}: CORE:{cid} v{ver} — chưa có source.html gốc (NOT_BUILT), bỏ qua")
                 continue
             src_raw = open(src_path, encoding="utf-8").read().strip()
             page_body = body.strip()
-            if src_raw != page_body:
-                put("Q31", False, f"{f}: CORE:{cid} v{ver} lệch bản gốc {src_path}")
+            # Lỗ hổng 4: so cấu trúc (strip slot) thay vì so nguyên văn
+            src_cmp = _strip_slots(src_raw)
+            page_cmp = _strip_slots(page_body)
+            if src_cmp != page_cmp:
+                put("Q31", False, f"{f}: CORE:{cid} v{ver} cấu trúc lệch bản gốc {src_path}")
             else:
-                put("Q31", True, f"{f}: CORE:{cid} v{ver} khớp")
+                put("Q31", True, f"{f}: CORE:{cid} v{ver} khớp cấu trúc")
     if not found_any:
         put("Q31", True, "không có khối CORE nào trên trang (N/A)")
+    # Lỗ hổng 3: cảnh báo trang dùng Core mà có thể chưa ghi trong "Dùng ở"
+    if pages_using_core:
+        reg_path = os.path.join(_core_lib(), "REGISTRY.md")
+        reg_text = open(reg_path, encoding="utf-8").read() if os.path.isfile(reg_path) else ""
+        for cid, flist in pages_using_core.items():
+            for f in flist:
+                if f not in reg_text:
+                    put("Q31", True, f"CẢNH BÁO: {f} dùng CORE:{cid} nhưng có thể chưa ghi trong REGISTRY.md 'Dùng ở'")
 
 def main():
     root=sys.argv[1]; brief=None
