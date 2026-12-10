@@ -1,8 +1,8 @@
 # Core Module: khối dùng chung, sửa một chỗ áp dụng mọi nơi
 
-Nguồn: đề xuất PO gửi (12 nhóm, 177 Core Module tham khảo — chưa phải kết quả audit Repo hay tiêu chuẩn đã PO duyệt, bản thân đề xuất cũng nói rõ điều này). PO yêu cầu thêm: muốn gọi tên một Core (vd "Core Footer") khi cần chỉnh, thay vì chụp ảnh mô tả bằng lời; sửa Footer hay Header thì mọi trang đang dùng phải đồng bộ theo.
+Nguồn: PO yêu cầu cơ chế khối dùng chung, gọi tên trực tiếp, sửa một chỗ áp dụng mọi nơi. Phân loại Core học theo kiến trúc WordPress/WooCommerce (PO-APPROVED 10/12/2026).
 
-**Trạng thái: PROPOSED.** Khung 12 nhóm giữ nguyên làm danh mục tham khảo lâu dài; cơ chế lưu trữ và đồng bộ ở mục 3-5 là phần AWPS làm thật ngay, bắt đầu từ 5 Core PO đã nêu tên cụ thể (mục 6).
+**Trạng thái:** Cơ chế lưu trữ, đồng bộ, kiểm Q31 đã hoạt động. Phân loại 12 nhóm WordPress-inspired đã được PO duyệt. Danh mục chi tiết 152 Core là tài liệu tham chiếu tại `library/core/REFERENCE-WP-TAXONOMY.md` — Core chỉ đăng ký vào REGISTRY.md khi có site thực tế cần dùng.
 
 ## 1. Bốn khái niệm, không lẫn vào nhau
 
@@ -15,34 +15,28 @@ Nguồn: đề xuất PO gửi (12 nhóm, 177 Core Module tham khảo — chưa 
 
 Một Core có thể có nhiều Template; nhiều Skill có thể dùng chung một Core; nhiều Core phải tuân cùng một Standard.
 
-## 2. Danh mục 12 nhóm Core (tham khảo, PROPOSED, chưa audit)
+## 2. Danh mục 12 nhóm Core (WordPress-inspired, PO-APPROVED)
 
-| # | Nhóm | Số Core đề xuất | Ví dụ Core trong nhóm |
-| --- | --- | --- | --- |
-| 1 | Foundation | 9 | Design Tokens, Typography, Grid System, Responsive, Base CSS/JS, Icon System, Accessibility, Asset Management |
-| 2 | Global Layout | 9 | Header, Footer, Mega Menu, Mobile Menu, Breadcrumb, Sidebar, Top Bar, Sticky Navigation, Floating Contact |
-| 3 | Page Layout | 20 | Homepage/About/Service/Landing/Product/Blog/Contact/Portfolio/Cart/Checkout/Account/Policy/404/Thank You Layout... |
-| 4 | Content | 14 | SEO Article, Product Content, Service Content, Landing Page Content, FAQ, Case Study, Comparison, Buying Guide, Review, Policy, CTA Content |
-| 5 | Section | 20 | Hero, About, Service, Product, Benefits, USP, Process, Pricing, Testimonial, FAQ, Partner, Certificate, Statistics, Team, Gallery, Portfolio, Blog, Video, Contact, CTA Section |
-| 6 | E-commerce | 24 | Product Card/Gallery/Zoom/Variant/Filter/Sort/Search/Compare/Quick View..., Cart Drawer, Checkout Form, Voucher, Pagination |
-| 7 | UI Component | 20 | Button, Input, Select, Card, Badge, Tabs, Accordion, Modal, Drawer, Tooltip, Dropdown, Carousel, Toast, Skeleton, Empty/Error State |
-| 8 | Motion | 15 | Xem `library/motion/README.md` — đã có danh mục riêng, chi tiết hơn bảng này |
-| 9 | Conversion | 12 | CTA Button, Hotline, Zalo, Lead/Booking/Quote Form, Sticky CTA, Trust Signals, Form Validation |
-| 10 | SEO Technical | 12 | Metadata, Heading, Canonical, Open Graph, Schema, Internal Linking, Sitemap, Robots, Image SEO, Semantic HTML |
-| 11 | Data & CMS Mapping | 10 | Global Configuration, Editable Regions, Product/Category/Article/Page Data, Placeholder Register |
-| 12 | Delivery & Validation | 12 | HTML Packaging, Design/SEO Documentation, Editable Region Register, Asset Source Register, Client Pending Register, Delivery Checklist |
+Học kiến trúc WordPress/WooCommerce để phân loại, không xây dựng lại WordPress.
 
-Lộ trình xây (PROPOSED, không bắt buộc theo đúng thứ tự nếu site thật cần khác):
+| # | Nhóm | Prefix | Nguồn tham chiếu WordPress | Ví dụ |
+| --- | --- | --- | --- | --- |
+| 1 | Content | CNT | Post Types | Bài SEO, bài sản phẩm, bài dịch vụ |
+| 2 | Taxonomy | TAX | Taxonomies | Danh mục, thẻ, thương hiệu |
+| 3 | Layout | LAY | Template Hierarchy | Layout trang chủ, chi tiết SP, danh mục |
+| 4 | Global | GLB | Template Parts | Header, Footer, Navigation, Breadcrumb |
+| 5 | Section | SEC | Patterns | Hero, FAQ, Bảng giá, CTA |
+| 6 | Component | CMP | Blocks | Button, Card, Tabs, Modal, Carousel |
+| 7 | Feature | FEA | Plugins | Form, Bộ lọc, Gallery, Add to Cart |
+| 8 | Design | DSG | Global Styles | Color, Typography, Spacing, Grid |
+| 9 | Data | DAT | Custom Fields | Business Data, Product Data, SEO Metadata |
+| 10 | Motion | MOT | _(riêng AWPS)_ | Scroll Reveal, Hover, Parallax, Micro-interaction |
+| 11 | SEO | SEO | _(riêng AWPS)_ | Metadata, Schema, Canonical, Internal Linking |
+| 12 | Delivery | DEL | _(riêng AWPS)_ | HTML Package, Editable Regions, Delivery Checklist |
 
-| Giai đoạn | Ưu tiên |
-| --- | --- |
-| Phase 1 | Foundation, Global Layout, Content, SEO Technical, Delivery & Validation |
-| Phase 2 | Page Layout, Section, UI Component, Conversion |
-| Phase 3 | Motion (đã có nền ở `library/motion/`) |
-| Phase 4 | E-commerce, Data & CMS Mapping |
-| Phase 5 | Mở rộng biến thể theo nhu cầu thực tế từng ngành |
+Danh mục chi tiết 152 Core: `library/core/REFERENCE-WP-TAXONOMY.md` (tài liệu tham chiếu, KHÔNG phải yêu cầu xây tất cả).
 
-Không xây cả danh mục ngay. Chỉ tạo một Core thật khi **có từ 2 nơi trở lên** (2 trang trong cùng site, hoặc 2 site) thật sự cần dùng chung — tạo Core cho một chỗ dùng duy nhất là làm phức tạp hóa không cần thiết (over-engineering), ngược lại với tinh thần "không sơ sài nhưng cũng không làm giả cho đủ số".
+**Quy tắc:** Chỉ tạo một Core thật khi **có từ 2 nơi trở lên** (2 trang trong cùng site, hoặc 2 site) thật sự cần dùng chung. Tạo Core cho một chỗ dùng duy nhất là over-engineering.
 
 ## 3. Giới hạn thật cần nói rõ trước
 
@@ -52,8 +46,9 @@ AWPS hiện là HTML/CSS/JS tĩnh, chưa mở Runtime (`AGENTS.md` mục 2: ch�
 
 | Loại | Core thuộc nhóm nào | Lưu ở đâu | Ai sửa |
 | --- | --- | --- | --- |
-| Core bố cục/hình ảnh (có mã) | Global Layout, Page Layout, Section, UI Component, E-commerce | `library/core/<nhom>/<core-id>/source.html` (HTML + class dùng token từ `tokens.css`) | `html-build` |
-| Core nội dung/cấu trúc (không phải mã) | Content | `library/core/content/<core-id>/schema.md` (danh sách trường bắt buộc, không phải văn bản mẫu) | `landing-page-content` |
+| Core bố cục/hình ảnh (có mã) | Global (GLB), Layout (LAY), Section (SEC), Component (CMP), Feature (FEA) | `library/core/<nhom>/<core-id>/source.html` (HTML + class dùng token từ `tokens.css`) | `html-build` |
+| Core nội dung/cấu trúc (không phải mã) | Content (CNT), Taxonomy (TAX), Data (DAT) | `library/core/<nhom>/<core-id>/schema.md` (danh sách trường bắt buộc, không phải văn bản mẫu) | `landing-page-content` |
+| Core thiết kế/tiêu chuẩn | Design (DSG), Motion (MOT), SEO, Delivery (DEL) | `library/core/<nhom>/<core-id>/standard.md` hoặc tham chiếu `standards/*.md` | Skill tương ứng |
 
 Core bố cục bắt buộc đánh dấu bằng comment HTML ở đầu và cuối khối, ngay trong `source.html` lẫn trong mọi trang thật sự dùng nó:
 
@@ -114,13 +109,13 @@ Không sửa riêng từng trang rồi quên áp lại Core gốc — làm vậy
 
 ## 6. Core khởi động (5 cái PO đã nêu tên, bắt đầu từ đây thay vì cả danh mục)
 
-| Core ID | Nhóm | Tên | Loại lưu | Skill làm chủ |
-| --- | --- | --- | --- | --- |
-| `footer` | Global Layout | Footer / Chân trang | source.html | `html-build` |
-| `header` | Global Layout | Header / Đầu trang | source.html | `html-build` |
-| `seo-article` | Content | Core bài viết chuẩn SEO | schema.md | `landing-page-content` |
-| `product-content` | Content | Core nội dung sản phẩm | schema.md | `landing-page-content` |
-| `latest-articles` | Section | Layout khối "bài viết mới nhất" | source.html | `html-build` |
+| Core ID | Nhóm | Prefix | Tên | Loại lưu | Skill làm chủ |
+| --- | --- | --- | --- | --- | --- |
+| `footer` | Global | GLB-02 | Footer / Chân trang | source.html | `html-build` |
+| `header` | Global | GLB-01 | Header / Đầu trang | source.html | `html-build` |
+| `seo-article` | Content | CNT-01 | Core bài viết chuẩn SEO | schema.md | `landing-page-content` |
+| `product-content` | Content | CNT-02 | Core nội dung sản phẩm | schema.md | `landing-page-content` |
+| `latest-articles` | Section | SEC-05 | Layout khối "bài viết mới nhất" | source.html | `html-build` |
 
 Trạng thái ban đầu của cả 5: `NOT_BUILT` — thư mục và README mô tả đã tạo ở `library/core/`, nhưng `source.html`/`schema.md` thật chỉ viết khi có site thật đầu tiên cần dùng (tránh viết mã/schema không ai kiểm chứng). Xem chi tiết từng Core trong `library/core/REGISTRY.md`.
 

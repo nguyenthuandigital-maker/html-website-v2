@@ -7,13 +7,15 @@ Quy tắc đặt tên `core-id`: chữ thường, gạch ngang, tiếng Anh (vd 
 
 ## Danh sách Core đã đăng ký
 
-| Core ID | Tên tiếng Việt | PO gọi thế nào cũng được | Nhóm | Loại | Skill chủ | Trạng thái |
-| --- | --- | --- | --- | --- | --- | --- |
-| `footer` | Chân trang | phần dưới cùng, chân trang, footer, cái cuối trang có số điện thoại/địa chỉ/bản đồ | Global Layout | source.html | `html-build` | NOT_BUILT |
-| `header` | Đầu trang | phần trên cùng, đầu trang, header, thanh menu, logo + menu, cái thanh dính phía trên | Global Layout | source.html | `html-build` | NOT_BUILT |
-| `seo-article` | Bài viết chuẩn SEO | khung bài viết, layout bài blog, trang tin tức chi tiết, bài SEO | Content | schema.md | `landing-page-content` | NOT_BUILT |
-| `product-content` | Nội dung sản phẩm | trang sản phẩm, khung sản phẩm, layout sản phẩm chi tiết, bài sản phẩm | Content | schema.md | `landing-page-content` | NOT_BUILT |
-| `latest-articles` | Khối bài viết mới nhất | khối tin mới, bài viết mới nhất, cái hàng bài viết ở trang chủ, section tin tức | Section | source.html | `html-build` | NOT_BUILT |
+| Core ID | Ref ID | Tên tiếng Việt | PO gọi thế nào cũng được | Nhóm | Loại | Skill chủ | Trạng thái |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `footer` | GLB-02 | Chân trang | phần dưới cùng, chân trang, footer, cái cuối trang có số điện thoại/địa chỉ/bản đồ | Global | source.html | `html-build` | NOT_BUILT |
+| `header` | GLB-01 | Đầu trang | phần trên cùng, đầu trang, header, thanh menu, logo + menu, cái thanh dính phía trên | Global | source.html | `html-build` | NOT_BUILT |
+| `seo-article` | CNT-01 | Bài viết chuẩn SEO | khung bài viết, layout bài blog, trang tin tức chi tiết, bài SEO | Content | schema.md | `landing-page-content` | NOT_BUILT |
+| `product-content` | CNT-02 | Nội dung sản phẩm | trang sản phẩm, khung sản phẩm, layout sản phẩm chi tiết, bài sản phẩm | Content | schema.md | `landing-page-content` | NOT_BUILT |
+| `latest-articles` | SEC-05 | Khối bài viết mới nhất | khối tin mới, bài viết mới nhất, cái hàng bài viết ở trang chủ, section tin tức | Section | source.html | `html-build` | NOT_BUILT |
+
+> Ref ID ánh xạ sang danh mục tham chiếu `REFERENCE-WP-TAXONOMY.md`. Phân loại 12 nhóm WordPress-inspired: Content (CNT), Taxonomy (TAX), Layout (LAY), Global (GLB), Section (SEC), Component (CMP), Feature (FEA), Design (DSG), Data (DAT), Motion (MOT), SEO, Delivery (DEL).
 
 ### Trạng thái
 

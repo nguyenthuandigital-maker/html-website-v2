@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 1.7 (10/12/2026)
+
+PO duyệt thay phân loại 12 nhóm Core cũ bằng phân loại WordPress/WooCommerce — dễ hiểu hơn, có cơ sở nghiên cứu (xem D-040). Đồng thời tạo Problem Register 70 vấn đề từ kinh nghiệm dự án thật.
+
+- `governance/CORE-MODULES.md`: thay phân loại cũ bằng 12 nhóm WordPress-inspired (CNT, TAX, LAY, GLB, SEC, CMP, FEA, DSG, DAT, MOT, SEO, DEL), trạng thái PO-APPROVED; thêm tài liệu SLOT (`<!-- SLOT:xxx -->`), bảng rủi ro R1-R7; cập nhật bảng lưu trữ và 5 Core khởi động với Ref ID mới.
+- `library/core/REGISTRY.md`: thêm cột Ref ID ánh xạ sang phân loại mới, cập nhật tên nhóm.
+- `library/core/REFERENCE-WP-TAXONOMY.md` (mới): tài liệu tham khảo 152 Core, bảng ánh xạ WordPress→AWPS, ví dụ website 1.000 sản phẩm, bảng định tuyến sửa đổi — chỉ tham khảo, không phải yêu cầu xây.
+- `governance/AWPS-PROBLEM-REGISTER-001.md` (mới): 70 vấn đề (P01-P30 vận hành, P31-P70 giả thuyết cải tiến), kiến trúc 8 lớp PROPOSED, 5 câu hỏi kiểm chứng, 12 chỉ thị agent.
+- `tests/QA-CHECKLIST.md`: Q31 mô tả chi tiết hơn — SLOT-aware comparison, kiểm REGISTRY.
+- `tests/check_package.py`: Q31 nâng cấp — phát hiện typo Core ID, cảnh báo thiếu "Dùng ở", so sánh cấu trúc bỏ qua SLOT.
+
 ## 1.6 (10/12/2026)
 
 PO yêu cầu: thay vì chụp ảnh mô tả "chỉnh cái này, chỉnh cái kia", phải có Core Module gọi tên được (vd "sửa Core Footer") để dễ làm việc; sửa một Core thì mọi nơi dùng đồng bộ theo; sau mỗi project, Core có mã thật commit lên GitHub để site sau tái sử dụng (xem D-039).
