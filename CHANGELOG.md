@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 1.4 (10/12/2026)
+
+PO hỏi ai viết alt text/mô tả ảnh trong HTML (vì HTML nay là giao diện chuẩn thật — xem D-037). Soát ra khoảng trống: không Skill nào thật sự viết alt, `html-build` phải tự suy đoán lúc dựng. Sửa:
+- `templates/image-sources.md`: thêm cột "Alt text".
+- `image-sourcing/SKILL.md`: thêm bước 8 — viết alt (Skill duy nhất thật sự xem ảnh ở bước này).
+- `html-build/SKILL.md`: thêm bước 2b — chỉ chép alt từ `30-image-sources.md`, không tự viết; thêm `standards/images.md` vào Tiêu chuẩn; thêm dòng Tự kiểm/Dấu hiệu cảnh báo tương ứng.
+
 ## 1.3 (10/12/2026)
 
 PO lo khi đẩy repo lên GitHub rồi gắn vào các harness (Claude Code, Codex...), phiên mới có thể đọc lan man, tốn token (xem D-036):

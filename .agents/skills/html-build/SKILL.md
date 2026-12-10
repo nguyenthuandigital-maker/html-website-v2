@@ -4,7 +4,7 @@ description: Dựng HTML, CSS, JS của website theo brand, motion, nội dung, 
 license: proprietary
 compatibility: Cần brand, motion, content, ảnh đã chốt trước khi dựng.
 metadata:
-  version: "0.2"
+  version: "0.3"
   status: approved
   owner-group: dung-web
 ---
@@ -23,6 +23,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 ## Cách làm
 1. Tạo `tokens.css` từ brand và thông số motion.
 2. Dựng từng trang vào `40-site/`. Tên tệp chữ thường không dấu, nối gạch ngang; đường dẫn tương đối; không tệp ẩn; không `vercel.json`.
+2b. Thuộc tính `alt` của mọi `<img>`: chép đúng cột Alt text trong `30-image-sources.md`, không tự viết lại hay suy đoán — Skill đó mới là người thật sự xem ảnh. Ảnh được ghi "ảnh trang trí" thì để `alt=""`. Thiếu dòng alt cho ảnh nào thì dừng khối đó, trả về `image-sourcing`, không tự bịa mô tả.
 3. Thêm `<meta name="robots" content="noindex, nofollow">` vào `<head>` mọi trang.
 4. Hỗ trợ `prefers-reduced-motion`; hiệu ứng chạy liên tục có nút tắt.
 5. Mỗi khối khách có thể sửa mang thuộc tính `data-region="<trang>-<khoi>"` (chữ thường, gạch ngang); thêm ngay một dòng cùng mã đó vào `50-editable-regions.md` (không đợi cuối). Bộ kiểm đối chiếu hai bên.
@@ -37,7 +38,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 `40-site/`, `50-editable-regions.md`, `51-placeholder-register.md`.
 
 ## Tiêu chuẩn
-`standards/performance-frontend.md`, `standards/accessibility.md`, `standards/design-ux.md`.
+`standards/performance-frontend.md`, `standards/accessibility.md`, `standards/design-ux.md`, `standards/images.md` (IMG-03 đến IMG-05 — thẻ `<img>`, alt, tên tệp).
 
 ## Lỗi đã gặp khi chạy thử
 - Header một dòng (tên, 5 link, nút gọi) có thể chật ở 768 đến 920 px: cho phép xuống dòng hoặc giữ menu thu gọn tới bề ngang đủ chỗ; ghi bề ngang cần xem trong báo cáo.
@@ -58,6 +59,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 - Có mã màu nào viết thẳng (không qua token) cho trạng thái `:hover`/`:active`/`:focus` không?
 - Có thuộc tính "đắt" (`width`, `height`, `top`, `left`, `box-shadow` trực tiếp) nào bị animate thay vì `transform`/`opacity` không?
 - Tài liệu bàn giao (DESIGN.md, ghi chú vùng sửa) có nhắc tới đường dẫn nội bộ (`governance/`) không gửi kèm khách không?
+- Có `<img>` nào gõ `alt` bằng chữ tự nghĩ ra thay vì chép từ `30-image-sources.md` không?
 
 ## Tự kiểm
 - Mỗi khối khách nhìn thấy đều có một dòng trong vùng sửa (W03).
@@ -66,6 +68,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 - Đạt danh sách tự kiểm trong `references/frontend-design-rules.md`.
 - Đổi breakpoint/hiển thị thành phần dùng chung đã kiểm chéo, có ghi lại trong `80-changes.md` khi là thay đổi theo yêu cầu khách.
 - `llms.txt` có ở gốc `40-site/`, chỉ lấy dữ kiện từ `20-content/`.
+- Mọi `<img>` có `alt` đúng chữ trong `30-image-sources.md` (rỗng nếu ảnh trang trí); không `alt` nào tự bịa.
 
 ## Dừng khi
 Nội dung hoặc ảnh thiếu khiến không dựng được khối. Ghi vào chỗ còn giả, không bịa.

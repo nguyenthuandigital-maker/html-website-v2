@@ -4,7 +4,7 @@ description: Lập danh sách ảnh cho website với nguồn từng ảnh, che 
 license: proprietary
 compatibility: Cần 10-brand-guideline.md và 20-content/ đã có.
 metadata:
-  version: "0.2"
+  version: "0.3"
   status: approved
   owner-group: hinh-anh
 ---
@@ -28,6 +28,7 @@ Sau `20-content/` và `10-brand-guideline.md`. Không dựng HTML.
 5. Ảnh còn thiếu thì ghi vào danh sách thiếu để `waker-package` đưa vào việc khách còn nợ.
 6. Tên tệp ảnh chữ thường không dấu, nối bằng gạch ngang.
 7. Ảnh hiển thị dùng WebP, đúng tỉ lệ khung chứa (16:9, 4:5, 3:2, 1:1), giữ ánh sáng và tông màu đồng nhất trong một bộ. Việc chuyển đổi định dạng cần công cụ, chỉ làm khi Runtime được mở; trước đó ghi "chưa tối ưu" trong bảng nguồn.
+8. Viết cột Alt text cho từng ảnh trong `30-image-sources.md`: mô tả đúng ảnh đang xem, trong đúng ngữ cảnh trang/khối sẽ dùng, ngắn, không nhồi từ khóa (`standards/images.md` IMG-04). Ảnh trang trí thuần thì ghi rõ để `html-build` để `alt=""`. Đây là Skill duy nhất thật sự xem ảnh ở bước này — không để trống cho `html-build` tự đoán.
 
 ## Đầu ra (tệp chủ)
 `30-image-sources.md` theo `templates/image-sources.md`, và thư mục `images/`.
