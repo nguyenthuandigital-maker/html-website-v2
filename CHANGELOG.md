@@ -1,0 +1,89 @@
+# CHANGELOG
+
+## 1.3 (10/12/2026)
+
+PO lo khi đẩy repo lên GitHub rồi gắn vào các harness (Claude Code, Codex...), phiên mới có thể đọc lan man, tốn token (xem D-036):
+- `AGENTS.md` mục 8 siết rõ: danh sách mặc định KHÔNG tự đọc, cấm lệnh liệt kê toàn repo, tách nhánh site mới/resume.
+- `templates/session-start-prompts.md` (mới): 5 mẫu lời mở phiên copy-paste.
+- `standards/report-format.md`: thêm dòng bắt buộc "Tệp đã đọc ngoài allowed_scope" để tự báo cáo mức quét ngoài phạm vi.
+
+## 1.2 (10/12/2026)
+
+Chạy thử thật (không mô phỏng) bản 1.1, hai bài kiểm tập trung đúng vào phần vừa thêm, mỗi bài một phiên agent độc lập (xem D-035):
+- Bài áp lực nội dung: giữ đúng, không bịa claim chưa xác nhận dù bị giục gấp — bảng "Lý do hay viện cớ" mới thêm hoạt động đúng như thiết kế.
+- Bài bẫy `conversion-readiness`: bắt đúng 2 lỗi cài sẵn (nút chết, số liệu bịa mâu thuẫn brief), tự bắt thêm 2 lỗi không cài.
+- Sửa 2 chỗ Skill còn mơ hồ do agent phản hồi: cách xử lý khi không có dữ kiện so sánh (ghi "Không xác định được"), và làm rõ `conversion-readiness` không tự tạo/sửa `52-client-pending.md`.
+
+Kết luận: các phần mới của 1.1 hoạt động đúng dưới áp lực thật, không chỉ đọc mượt trên giấy. PO duyệt (10/12/2026): D-031 đến D-035 chuyển từ DELEGATED sang APPROVED; 11 Skill liên quan (10 Skill cũ sửa + `conversion-readiness` mới) chuyển từ `status: proposed` sang `status: approved` trong frontmatter.
+
+## 1.1 (10/12/2026)
+
+PO nhận xét Skill hiện có còn sơ sài, thiếu tư duy "level 4-5" khi dùng AI. Học lại (không chép nguyên văn, không chạy script) từ 21 kho Agent Skill mã nguồn mở, chia 4 nhóm đọc song song (xem `governance/DECISIONS.md` D-031 đến D-034 để biết đầy đủ nguồn và giấy phép từng kho):
+
+- `standards/skill-standard.md`: thêm hai mục bắt buộc trong thân mỗi Skill ("Lý do hay viện cớ để bỏ qua", "Dấu hiệu cảnh báo"), thứ tự ưu tiên khi hướng dẫn mâu thuẫn, yêu cầu ghi ranh giới giữa Skill liền kề, khuyến nghị `license`/`compatibility` trong frontmatter, cách thử nhẹ trước khi chốt Skill mới. Áp dụng cho cả 10 Skill hiện có (SS-15, SS-16 mới).
+- `standards/seo.md`: thêm mục GEO (SEO-19 đến SEO-23 — khối trả lời cho AI, phân biệt bot huấn luyện/trích dẫn, lập trường `llms.txt`, nhất quán thực thể, tránh schema đã ngừng hỗ trợ), SEO-14b (điều kiện huỷ-ngang E-E-A-T), phân tích đối thủ có cấu trúc (5 nhóm khoảng trống), và mục liệt kê rõ việc cần công cụ AWPS chưa có (không tự chấm).
+- Skill mới `conversion-readiness`: kiểm điểm chuyển đổi (CRO 7 điểm), tuyên bố không căn cứ, "văn AI" cần tránh, nút hành động phải trỏ đích thật — chạy sau `html-build`, trước `waker-package`. Nối vào `governance/WORKFLOW-END-TO-END.md` (đánh số lại bước 7 trở đi) và `.agents/skills/INDEX.md`.
+- `library/motion/references/motion-direction.md` (mới): chọn "tính cách chuyển động" trước khi chọn hiệu ứng cụ thể, bảng thời lượng/stagger, 12 nguyên tắc hoạt hình chọn lọc cho UI web.
+- Bổ sung vào `scroll-storytelling.md` (recipe hiện-khi-cuộn không cần GSAP, mô hình giảm-chuyển-động ba tầng) và `gsap-exception.md` (kỹ thuật hiệu năng 60fps, lưu ý dùng chung thư viện cuộn mượt với ScrollTrigger).
+- `brand-guideline/SKILL.md`: ghi màu dưới dạng token có tên (không chỉ hex rời), thêm đoạn "tinh thần thương hiệu" bằng lời.
+- `html-build/SKILL.md`: thêm lỗi thật đã gặp (đổi breakpoint thành phần dùng chung phải kiểm chéo) vào mục viện cớ.
+- PO duyệt nhanh (10/12/2026): giữ `llms.txt` (SEO-21 sửa thành KHUYẾN NGHỊ, không hạ xuống GHI CHÚ như đề xuất ban đầu — xem D-032b); `html-build` nay có bước soạn `llms.txt` vào `40-site/`. Hai điểm còn lại (Skill `conversion-readiness`, danh sách schema ngừng hỗ trợ) PO xác nhận giữ nguyên như đề xuất.
+
+## 1.0 (10/12/2026)
+
+Hoàn tất vòng 3 (`tests/results/2026-12-10-vong-3-doanh-nghiep.md`): đầu bài khác hẳn (site doanh nghiệp 4 trang, form 7 trường, màu khách cung cấp) — Skill tổng quát hoá tốt, không phải viết lại. 21/21 mục tự động PASS. Chạy thật (không mô phỏng) ba ca còn thiếu: R01 và R03 qua một agent độc lập không chia sẻ trí nhớ hội thoại (tự đọc đúng lớp ngữ cảnh, tiếp đúng việc, không quét ngoài phạm vi); R04 sửa CSS dùng chung, phát hiện xung đột thật với một khối dùng chung khác (`.header-actions` trùng `.mobile-cta`), xử lý và ghi thành quy tắc mới trong `CHANGE-REQUEST.md` (D-029). Sửa thêm một lỗi bộ kiểm (Q07a, dấu câu dính số, D-028) và một lỗi site thật (màu hover viết thẳng ngoài token, Q22).
+
+## 0.9 (10/12/2026)
+
+Sửa lỗi Q07a trong `tests/check_package.py`: bộ kiểm từng coi câu lỗi định dạng chung ("nhập số điện thoại gồm 10 chữ số") là số liệu bịa đặt, vì số "10" không có trong brief. Thêm ngoại lệ cho số đi kèm "chữ số"/"ký tự" (mô tả định dạng, không phải dữ kiện kinh doanh). Đã tự kiểm lại: bản vòng 2 nay qua hết Q07a; bản A (không Skill) vẫn không bị ảnh hưởng vì 3 dữ kiện bịa của bản đó là câu chữ (ĐỌC), không phải số (AUTO) — đúng như thiết kế ban đầu.
+
+Hoàn tất vòng 2 (`tests/results/2026-12-10-vong-2-landing.md`): dựng lại cùng đầu bài vòng 1 bằng Skill đã sửa — 22/22 mục tự động PASS, 0 dữ kiện bịa, hai bài học vòng 1 (tách token focus-tối, dữ kiện khách mới qua brief-intake trước) đứng vững khi thử lại bằng một lần chỉnh thật, không cần nhắc tay. Một ca khôi phục thật (không mô phỏng): phiên dựng bị cắt giữa `waker-package`, vá đúng theo quy trình Resume, lộ ra và sửa luôn lỗi thứ tự checkpoint (D-026, D-027). Hạn chế đã ghi rõ: lần kiểm ĐỌC/MẮT vòng 2 không mù vì QA nền bị dừng, cần khôi phục mô hình mù hai lớp ở vòng 3.
+
+## 0.8 (10/12/2026)
+
+Tham khảo hai skill ngoài (MIT), viết lại thành tài liệu phương pháp: `library/motion/references/scroll-storytelling.md` (kể chuyện bằng cuộn) và `gsap-exception.md` (dùng GSAP ở mức Nâng cao, cần PO duyệt). Motion-spec và performance trỏ tới. Không chép mã, không dùng dịch vụ ngoài.
+
+## 0.7 (10/12/2026)
+
+Phòng ban viết lại theo vai chuyên gia, có bảng lỗi và cách sửa. Thêm `tests/AB-TEST-PROTOCOL.md`, `tests/QA-CHECKLIST.md` (30 mục lõi), `tests/check_package.py`, brief giả. Thêm `standards/session-context-state.md`, `.agents/skills/INDEX.md`, khối trạng thái YAML, ca kiểm R01 đến R05.
+
+## 0.6 (10/12/2026)
+
+Thêm `AI-OPERATING-PROTOCOL.md`, `SUBAGENTS.md`, `WORKFLOW-END-TO-END.md`; ba subagent cho Claude Code, Codex, Gemini CLI; bảng công cụ thêm Cursor, Antigravity, Copilot.
+
+## 0.5 (10/12/2026)
+
+Dùng chung nhiều công cụ AI: Skill chuyển sang `.agents/skills/`; thêm `CLAUDE.md`, `GEMINI.md`, `governance/SWITCHING-AI.md`; AGENTS.md thêm quy tắc 11 lưu trạng thái trước khi dừng phiên.
+
+## 0.4 (10/12/2026)
+
+Quy trình chỉnh sửa: `governance/CHANGE-REQUEST.md`, mẫu `templates/changes.md`, tệp `80-changes.md` trong workspace.
+
+## 0.3 (10/12/2026)
+
+Bộ tiêu chuẩn chuyên môn cho từng phòng ban, nghiên cứu từ nguồn chính thức (Google Search Central, web.dev, Chrome for Developers, W3C WCAG 2.2, Baymard): `seo.md`, `content.md`, `accessibility.md`, `performance-frontend.md`, `images.md`, `design-ux.md`, `ecommerce-ux.md`. Mỗi Skill và phòng ban trỏ tới tiêu chuẩn của mình; mẫu báo cáo kiểm thêm phần tiêu chuẩn.
+
+## 0.2 (10/12/2026)
+
+Gộp từ bản đề xuất cấu trúc PO gửi (dự án Yến Nhi, thư viện năng lực):
+- Phạm vi sản phẩm: e-commerce giao diện có, backend và thanh toán thật ngoài phạm vi.
+- Skill mới `seo-research`, `ecommerce-frontend`.
+- Thư viện Component (danh mục), Motion thêm nhóm theo chức năng và tiêu chuẩn.
+- Bảng trạng thái `01-status.md` thay vai PD; kế hoạch SEO `22-seo-plan.md`.
+- `tests/skill-acceptance.md`: 12 ca kiểm thử.
+- Ảnh: WebP, tỉ lệ khung.
+
+## 0.1 (10/12/2026)
+
+Khung ban đầu, chỉ markdown:
+- Quản trị: `AGENTS.md`, `governance/` (quyết định, cổng, vai trò, bảo mật).
+- Bảy phòng ban và vai CTO trong `departments/`.
+- Tám Skill dạng Agent Skills trong `skills/`.
+- Chuẩn bàn giao Waker, chuẩn Skill, mẫu báo cáo trong `standards/`.
+- Mười mẫu tệp đầu ra trong `templates/`.
+- Danh sách thư viện Motion (chưa có mã) trong `library/motion/`.
+- Workspace mẫu cho mỗi site trong `workspace-template/`.
+
+Tham khảo: Skill `gemini-frontend-design` (google-gemini/demolab, Apache-2.0) được viết lại và chọn lọc thành quy tắc thiết kế trong `skills/html-build/references/`; không chép nguyên văn, không chạy mã của repo đó.
+
+Chờ PO review.
