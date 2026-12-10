@@ -15,6 +15,7 @@ PO nói bằng lời thường. AI ghi thành một dòng trong `workspace/<site
 | Màu, phông, khoảng cách | brand-guideline | `10-brand-guideline.md` | html-build đổi `tokens.css`; mọi khối dùng token đó | A11Y-01, A11Y-02 cho mọi cặp có token đó (nền sáng, nền tối, focus), DS |
 | Bố cục một khối (đổi thứ tự, thêm, bỏ khối) | html-build | `40-site/<trang>.html` | Thêm khối có chữ mới thì Content viết chữ trước; ảnh mới thì Hình ảnh | `50-editable-regions.md` (W03), UX, A11Y |
 | Ảnh | image-sourcing | `30-image-sources.md`, `images/` | html-build thay ảnh | W02, IMG, PF-01 nếu là ảnh hero |
+| **Core Module dùng chung** (Footer, Header, khối Section lặp...) — PO gọi đúng tên Core, vd "sửa Core Footer" | Skill chủ ghi trong `library/core/REGISTRY.md` | `library/core/<nhom>/<core-id>/source.html` hoặc `schema.md` gốc → áp lại mọi trang trong cột "Dùng ở" | Mọi trang đang nhúng khối `<!-- CORE:<id> -->` đó; xem danh sách trong `REGISTRY.md` | **Q31** (AUTO — kiểm đồng bộ Core), cộng kiểm riêng cột "Kiểm lại" của từng khối bị ảnh hưởng |
 | Thêm, bỏ trang | brief-intake ghi lại phạm vi, rồi seo-research | `00-brief.md`, `22-seo-plan.md` | Content, html-build, vùng sửa | Cả trang mới, W03, W04 |
 
 ## Hai quy tắc rút ra từ chạy thử vòng 1

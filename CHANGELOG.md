@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 1.6 (10/12/2026)
+
+PO yêu cầu: thay vì chụp ảnh mô tả "chỉnh cái này, chỉnh cái kia", phải có Core Module gọi tên được (vd "sửa Core Footer") để dễ làm việc; sửa một Core thì mọi nơi dùng đồng bộ theo; sau mỗi project, Core có mã thật commit lên GitHub để site sau tái sử dụng (xem D-039).
+
+- `governance/CORE-MODULES.md` (mới): cơ chế Core Module — 4 khái niệm (Core/Template/Skill/Standard), danh mục 12 nhóm (177 Core PROPOSED chưa audit), giới hạn thật (chưa có Runtime nên dùng kỷ luật + kiểm tự động thay vì tự động hóa), quy trình sửa Core dùng chung 5 bước.
+- `library/core/REGISTRY.md` (mới): danh sách Core đã đăng ký (nguồn duy nhất), 5 Core khởi động (footer, header, seo-article, product-content, latest-articles) — trạng thái NOT_BUILT, chờ site đầu tiên.
+- `library/core/<nhom>/<core-id>/` (mới): thư mục cho 5 Core, chưa có source.html/schema.md (viết khi dùng thật).
+- `library/components/README.md`: nối sang `library/core/`, không tạo hệ thống song song.
+- `tests/QA-CHECKLIST.md`: thêm Q31 — kiểm đồng bộ Core (AUTO).
+- `tests/check_package.py`: thêm logic Q31 — tìm khối `<!-- CORE:<id> v<n> -->` trên trang, so với `source.html` gốc, FAIL nếu lệch.
+- `governance/CHANGE-REQUEST.md`: thêm hàng "Core Module dùng chung" — PO gọi tên Core, bảng tra Skill chủ từ REGISTRY.md, lan tới mọi trang nhúng khối đó, kiểm Q31.
+
 ## 1.5 (10/12/2026)
 
 PO yêu cầu tách rõ "trang riêng" (trang chủ, giới thiệu, liên hệ, tin tức) khỏi "nhóm trang khuôn mẫu, nhân bản" (chi nhánh, phòng/hạng phòng, dịch vụ) — có logic rõ, Skill phải chuẩn và đủ sâu, không sơ sài (xem D-038). Lấy dazisignature.com làm ví dụ quan sát thật về lỗi khi không có khuôn: danh sách chi nhánh lệch giữa đầu/chân trang, hai chi nhánh dùng chung một ảnh.

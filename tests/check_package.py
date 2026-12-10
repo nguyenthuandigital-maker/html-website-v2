@@ -9,7 +9,8 @@ from html.parser import HTMLParser
 
 SEV = {"Q01":"NT","Q02":"NT","Q03":"NT","Q04":"NT","Q05":"NT","Q06":"NT","Q11":"C","Q12":"C","Q13":"C",
        "Q14":"C","Q15":"C","Q16":"C","Q17":"P","Q18":"C","Q19":"C","Q20":"C","Q21":"C","Q22":"C",
-       "Q23":"C","Q24":"C","Q25":"C","Q07a":"NT","Q26c":"P"}
+       "Q23":"C","Q24":"C","Q25":"C","Q07a":"NT","Q26c":"P","Q31":"C"}
+CORE_RE = re.compile(r"<!--\s*CORE:(\S+)\s+v(\d+)\s*-->(.*?)<!--\s*/CORE:\1\s*-->", re.S)
 ALLOWED_HOSTS = ("fonts.googleapis.com", "fonts.gstatic.com", "zalo.me")
 NAME_OK = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 
@@ -55,6 +56,46 @@ def lum(h):
     return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)
 def contrast(a,b):
     l1,l2=sorted((lum(a),lum(b)),reverse=True); return (l1+0.05)/(l2+0.05)
+
+CORE_GROUP_MAP = {
+    "footer": "global-layout", "header": "global-layout",
+    "seo-article": "content", "product-content": "content",
+    "latest-articles": "section",
+}
+
+def find_core_source(core_id):
+    """Tìm source.html của Core trong library/core/. Trả None nếu chưa có."""
+    lib = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "library", "core")
+    group = CORE_GROUP_MAP.get(core_id)
+    if group:
+        path = os.path.join(lib, group, core_id, "source.html")
+        if os.path.isfile(path): return path
+    # fallback: tìm trong mọi thư mục con
+    for d, _, fs in os.walk(lib):
+        if os.path.basename(d) == core_id and "source.html" in fs:
+            return os.path.join(d, "source.html")
+    return None
+
+def check_core_blocks(root, htmls, put):
+    """Q31: so khớp từng khối CORE trên trang với bản gốc."""
+    found_any = False
+    for f in htmls:
+        raw = open(os.path.join(root, f), encoding="utf-8").read()
+        for m in CORE_RE.finditer(raw):
+            found_any = True
+            cid, ver, body = m.group(1), m.group(2), m.group(3)
+            src_path = find_core_source(cid)
+            if not src_path:
+                put("Q31", True, f"{f}: CORE:{cid} v{ver} — chưa có source.html gốc (NOT_BUILT), bỏ qua")
+                continue
+            src_raw = open(src_path, encoding="utf-8").read().strip()
+            page_body = body.strip()
+            if src_raw != page_body:
+                put("Q31", False, f"{f}: CORE:{cid} v{ver} lệch bản gốc {src_path}")
+            else:
+                put("Q31", True, f"{f}: CORE:{cid} v{ver} khớp")
+    if not found_any:
+        put("Q31", True, "không có khối CORE nào trên trang (N/A)")
 
 def main():
     root=sys.argv[1]; brief=None
@@ -132,6 +173,7 @@ def main():
     low=[(a,b,round(contrast(tv[a],tv[b]),2)) for a,b in pairs if contrast(tv[a],tv[b])<4.5]
     if pairs: put("Q23",not low,f"cặp dưới 4.5: {low}" if low else f"{len(pairs)} cặp đạt")
     else: res["Q23"]=("N/A","không nhận diện được cặp token chữ/nền")
+    check_core_blocks(root, htmls, put)
     out={k:{"ket_qua":v[0],"muc":SEV.get(k,"C"),"bang_chung":v[1]} for k,v in sorted(res.items())}
     print(json.dumps(out,ensure_ascii=False,indent=1))
     sys.exit(1 if any(v[0]=="FAIL" and SEV.get(k,"C") in ("NT","C") for k,v in res.items()) else 0)

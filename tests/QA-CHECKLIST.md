@@ -38,6 +38,7 @@ Mức: NT = Nghiêm trọng (chặn giao), C = Chính, P = Phụ.
 | Q28 | Không tràn ngang ở 360 px, không chữ bị cắt | C | MẮT | Dựng web |
 | Q29 | Hiệu ứng chạy liên tục có nút dừng | C | ĐỌC | Brand và Motion, Dựng web |
 | Q30 | Focus nhìn thấy, không bị header dính che | C | MẮT | Dựng web |
+| Q31 | Khối `<!-- CORE:<id> -->` trên trang khớp y nguyên bản gốc `library/core/.../source.html` cùng version | C | AUTO | Dựng web |
 
 ## Bật thêm theo loại site
 
