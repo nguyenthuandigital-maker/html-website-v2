@@ -26,8 +26,16 @@ PO nói bằng lời thường. AI ghi thành một dòng trong `workspace/<site
 
 ## Cách làm một lần chỉnh
 
-1. PO nói, ví dụ: "trang chủ, banner chữ dài quá, bỏ hiệu ứng nhấp nháy ở nút gọi, đưa khối dịch vụ lên trên khối giới thiệu".
-2. AI tách thành từng dòng trong `80-changes.md`, mỗi dòng ghi Skill làm chủ. Câu nào mơ hồ thì hỏi lại một lượt.
+PO không cần nhớ tên Core. Ba cách đều được:
+
+- **Gọi tên** (nếu nhớ): "sửa Core Footer, đổi thành 2 cột"
+- **Miêu tả bằng lời**: "cái phần dưới cùng có số điện thoại, đổi thành 2 cột"
+- **Chụp hình + miêu tả**: gửi ảnh chụp màn hình (hoặc khoanh vùng), kèm nói muốn chỉnh gì
+
+AI tra cột "PO gọi thế nào cũng được" trong `library/core/REGISTRY.md` để khớp đúng Core. Không chắc → hỏi lại PO một câu trước khi sửa.
+
+1. PO nói/chụp/miêu tả, ví dụ: "trang chủ, banner chữ dài quá, bỏ hiệu ứng nhấp nháy ở nút gọi, đưa khối dịch vụ lên trên khối giới thiệu".
+2. AI tách thành từng dòng trong `80-changes.md`, mỗi dòng ghi Skill làm chủ (nếu là Core Module thì ghi luôn Core ID). Câu nào mơ hồ thì hỏi lại một lượt.
 3. Skill làm chủ sửa tệp của mình trước; Skill phía sau chỉ sửa đúng chỗ bị ảnh hưởng.
 4. Kiểm độc lập kiểm lại đúng các mục trong cột "Kiểm lại", không kiểm cả site.
 5. Đẩy lại bản xem thử nếu đã có; gói bàn giao cập nhật nếu đã giao.

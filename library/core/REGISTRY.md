@@ -7,13 +7,13 @@ Quy tắc đặt tên `core-id`: chữ thường, gạch ngang, tiếng Anh (vd 
 
 ## Danh sách Core đã đăng ký
 
-| Core ID | Nhóm | Tên tiếng Việt | Loại | Skill chủ | Trạng thái | Version |
+| Core ID | Tên tiếng Việt | PO gọi thế nào cũng được | Nhóm | Loại | Skill chủ | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
-| `footer` | Global Layout | Chân trang | source.html | `html-build` | NOT_BUILT | – |
-| `header` | Global Layout | Đầu trang | source.html | `html-build` | NOT_BUILT | – |
-| `seo-article` | Content | Bài viết chuẩn SEO | schema.md | `landing-page-content` | NOT_BUILT | – |
-| `product-content` | Content | Nội dung sản phẩm | schema.md | `landing-page-content` | NOT_BUILT | – |
-| `latest-articles` | Section | Khối bài viết mới nhất | source.html | `html-build` | NOT_BUILT | – |
+| `footer` | Chân trang | phần dưới cùng, chân trang, footer, cái cuối trang có số điện thoại/địa chỉ/bản đồ | Global Layout | source.html | `html-build` | NOT_BUILT |
+| `header` | Đầu trang | phần trên cùng, đầu trang, header, thanh menu, logo + menu, cái thanh dính phía trên | Global Layout | source.html | `html-build` | NOT_BUILT |
+| `seo-article` | Bài viết chuẩn SEO | khung bài viết, layout bài blog, trang tin tức chi tiết, bài SEO | Content | schema.md | `landing-page-content` | NOT_BUILT |
+| `product-content` | Nội dung sản phẩm | trang sản phẩm, khung sản phẩm, layout sản phẩm chi tiết, bài sản phẩm | Content | schema.md | `landing-page-content` | NOT_BUILT |
+| `latest-articles` | Khối bài viết mới nhất | khối tin mới, bài viết mới nhất, cái hàng bài viết ở trang chủ, section tin tức | Section | source.html | `html-build` | NOT_BUILT |
 
 ### Trạng thái
 

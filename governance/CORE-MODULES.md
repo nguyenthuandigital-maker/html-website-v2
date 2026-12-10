@@ -67,7 +67,12 @@ Core bố cục bắt buộc đánh dấu bằng comment HTML ở đầu và cu�
 
 ## 5. Quy trình sửa một Core dùng chung (Footer, Header...)
 
-1. PO gọi tên Core cần sửa (vd "sửa Core Footer, đổi thành 2 cột thay vì 4 cột") — không cần mô tả lại bằng ảnh chụp mỗi lần, tra đúng theo `REGISTRY.md` ở mục 7.
+1. PO yêu cầu chỉnh — bằng bất kỳ cách nào trong ba cách:
+   - **Gọi tên** (nếu nhớ): "sửa Core Footer, đổi thành 2 cột"
+   - **Miêu tả bằng lời**: "cái phần dưới cùng, đổi thành 2 cột"
+   - **Chụp hình + miêu tả**: gửi ảnh chụp màn hình (khoanh vùng nếu muốn), nói cần chỉnh gì
+   
+   AI tra cột "PO gọi thế nào cũng được" trong `REGISTRY.md` để khớp đúng Core. Không chắc → hỏi lại PO một câu.
 2. `html-build` (hoặc `landing-page-content` nếu là Core nội dung) sửa đúng `source.html`/`schema.md` gốc trong `library/core/`, tăng version trong comment.
 3. Tra cột "Dùng ở" trong `REGISTRY.md`: liệt kê mọi trang (mọi site) đang có khối `<!-- CORE:<id> ... -->`. Áp lại đúng y nguyên bản gốc mới vào từng trang đó, cập nhật version trong comment ở trang.
 4. Chạy `python -I tests/check_package.py <thư-mục-gói>` — mục Q31 (`tests/QA-CHECKLIST.md`) tự động so khớp từng khối `CORE:` trên trang với bản gốc trong `library/core/`; FAIL nếu còn trang nào lệch (version khác, hoặc nội dung khác bản gốc cùng version).
