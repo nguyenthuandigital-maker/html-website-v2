@@ -32,3 +32,7 @@ Nguồn: Google "Creating helpful, reliable, people-first content"; chuẩn Wake
 ## Trang landing và bài blog
 
 Bộ quy tắc độ dài, mật độ từ khóa, số link nội bộ trong checklist của PO áp dụng cho bài viết (blog). Trang landing, dịch vụ ngắn ưu tiên rõ ràng và chuyển đổi hơn độ dài.
+
+## Trang riêng và nhóm trang khuôn mẫu
+
+Bảng "Theo loại trang" ở trên áp dụng cho từng trang riêng lẻ (PT-A). Khi site có nhiều trang cùng loại lặp lại theo một khuôn (chi nhánh, phòng/hạng phòng, dịch vụ — PT-B), xem `standards/page-types.md` trước khi viết: chốt khuôn nội dung một lần rồi mới điền từng instance, không viết tay độc lập từng trang.

@@ -14,6 +14,7 @@ Thứ tự ưu tiên khi mâu thuẫn: chuẩn Waker → yêu cầu PO trong bri
 | Truy cập (accessibility) | Dựng web, Kiểm độc lập | `accessibility.md` |
 | Hiệu năng và frontend | Dựng web, Kiểm độc lập | `performance-frontend.md` |
 | Hình ảnh | Hình ảnh, Dựng web | `images.md` |
+| Trang riêng và nhóm trang khuôn mẫu | Content và SEO, Hình ảnh, Dựng web | `page-types.md` |
 | E-commerce UX | Dựng web | `ecommerce-ux.md` |
 | Chuẩn Skill, báo cáo | Tất cả | `skill-standard.md`, `report-format.md` |
 

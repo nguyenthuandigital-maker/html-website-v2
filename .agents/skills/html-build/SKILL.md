@@ -4,7 +4,7 @@ description: Dựng HTML, CSS, JS của website theo brand, motion, nội dung, 
 license: proprietary
 compatibility: Cần brand, motion, content, ảnh đã chốt trước khi dựng.
 metadata:
-  version: "0.3"
+  version: "0.4"
   status: approved
   owner-group: dung-web
 ---
@@ -31,6 +31,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 7. Dùng CSS và JS thuần; thư viện ngoài cần PO duyệt ngoại lệ.
 8. Site bán hàng: dựng các trang bán hàng theo Skill `ecommerce-frontend`.
 9. Khối đã có trong `library/components/` thì dùng lại trước khi viết mới.
+9b. Với nhóm trang khuôn mẫu (PT-B — chi nhánh, phòng/hạng phòng, dịch vụ...): dựng **một** khối/thành phần khuôn (đưa vào `library/components/` để tái dùng), rồi tạo N trang tĩnh từ đúng khuôn đó — mỗi trang chỉ khác dữ liệu (chữ lấy từ `20-content/`, ảnh và alt lấy từ `30-image-sources.md`), không khác cấu trúc HTML/CSS. Danh sách instance và URL lấy từ đúng bảng nhóm trong `21-sitemap.md` — menu, chân trang, trang danh mục đều phải khớp bảng đó, không gõ tay danh sách riêng ở từng nơi (`standards/page-types.md`).
 10. Thiết kế theo `references/frontend-design-rules.md`, trừ khi brief, brand hoặc motion của site nói khác.
 11. Soạn `llms.txt` (SEO-21): Markdown gọn tóm tắt site — tên, một câu mô tả, danh sách trang chính kèm một dòng mỗi trang, dữ kiện liên hệ. Chỉ lấy từ `20-content/`, không thêm dữ kiện mới. Đặt ở gốc `40-site/llms.txt`; ghi chú cho IT đây là bản nháp để đặt ở `/llms.txt` của site thật (bản xem thử Vercel có noindex nên không cần lo việc bot đọc được trên bản nháp).
 
@@ -38,7 +39,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 `40-site/`, `50-editable-regions.md`, `51-placeholder-register.md`.
 
 ## Tiêu chuẩn
-`standards/performance-frontend.md`, `standards/accessibility.md`, `standards/design-ux.md`, `standards/images.md` (IMG-03 đến IMG-05 — thẻ `<img>`, alt, tên tệp).
+`standards/performance-frontend.md`, `standards/accessibility.md`, `standards/design-ux.md`, `standards/images.md` (IMG-03 đến IMG-05 — thẻ `<img>`, alt, tên tệp), `standards/page-types.md` khi có nhóm PT-B.
 
 ## Lỗi đã gặp khi chạy thử
 - Header một dòng (tên, 5 link, nút gọi) có thể chật ở 768 đến 920 px: cho phép xuống dòng hoặc giữ menu thu gọn tới bề ngang đủ chỗ; ghi bề ngang cần xem trong báo cáo.
@@ -53,6 +54,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 | "Dùng màu thẳng cho `:hover` vì brand-guideline chưa kịp cập nhật token" | html-build không tự quyết thay brand-guideline. Thiếu token thì trả về đúng Skill chủ (`brand-guideline`) để thêm token, không tự viết mã màu thẳng vào CSS. |
 | "Form chưa nối, để `action="#"` tạm, khách sẽ hiểu đây là bản demo" | Khách không đọc mã nguồn để "hiểu ngầm". Phải hiện rõ bằng HTML thật (không phụ thuộc JS) dòng "bản xem thử, form chưa nối" — xem lỗi đã gặp ở trên. |
 | "Hiệu ứng hover cần đổi `box-shadow`, viết animate trực tiếp cho nhanh" | `box-shadow` là thuộc tính đắt, animate trực tiếp gây giật ở máy yếu. Dùng kỹ thuật lớp giả (pseudo-element) đổi `opacity` — xem `library/motion/references/gsap-exception.md` mục hiệu năng. |
+| "Nhóm chi nhánh chỉ vài trang, copy nguyên trang chi nhánh gần nhất rồi sửa chữ cho nhanh" | Copy tay một instance cụ thể dễ copy luôn lỗi riêng của instance đó (ảnh tạm, chữ chưa duyệt). Dựng từ đúng khối khuôn trong `library/components/` với dữ liệu mới của instance, không copy một trang đã có (`standards/page-types.md`). |
 
 ## Dấu hiệu cảnh báo (tự hỏi trước khi báo xong)
 - Có đổi breakpoint/hiển thị của thành phần dùng chung nào mà chưa kiểm chéo với thành phần dùng chung khác ở cùng khoảng bề ngang không?
@@ -60,6 +62,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 - Có thuộc tính "đắt" (`width`, `height`, `top`, `left`, `box-shadow` trực tiếp) nào bị animate thay vì `transform`/`opacity` không?
 - Tài liệu bàn giao (DESIGN.md, ghi chú vùng sửa) có nhắc tới đường dẫn nội bộ (`governance/`) không gửi kèm khách không?
 - Có `<img>` nào gõ `alt` bằng chữ tự nghĩ ra thay vì chép từ `30-image-sources.md` không?
+- Với nhóm PT-B: các trang trong nhóm có khác nhau ở cấu trúc HTML/CSS không (nếu khác, không còn là khuôn mẫu)? Danh sách instance ở menu/chân trang/trang danh mục có khớp đúng bảng nhóm trong `21-sitemap.md` không?
 
 ## Tự kiểm
 - Mỗi khối khách nhìn thấy đều có một dòng trong vùng sửa (W03).
@@ -69,6 +72,7 @@ Sau khi brand, motion, content, ảnh đã chốt. Không tự đổi nội dung
 - Đổi breakpoint/hiển thị thành phần dùng chung đã kiểm chéo, có ghi lại trong `80-changes.md` khi là thay đổi theo yêu cầu khách.
 - `llms.txt` có ở gốc `40-site/`, chỉ lấy dữ kiện từ `20-content/`.
 - Mọi `<img>` có `alt` đúng chữ trong `30-image-sources.md` (rỗng nếu ảnh trang trí); không `alt` nào tự bịa.
+- Mỗi nhóm PT-B: mọi trang dùng chung một khối khuôn trong `library/components/`, mọi nơi liệt kê danh sách instance khớp đúng bảng nhóm trong `21-sitemap.md`.
 
 ## Dừng khi
 Nội dung hoặc ảnh thiếu khiến không dựng được khối. Ghi vào chỗ còn giả, không bịa.

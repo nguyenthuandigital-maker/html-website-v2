@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 1.5 (10/12/2026)
+
+PO yêu cầu tách rõ "trang riêng" (trang chủ, giới thiệu, liên hệ, tin tức) khỏi "nhóm trang khuôn mẫu, nhân bản" (chi nhánh, phòng/hạng phòng, dịch vụ) — có logic rõ, Skill phải chuẩn và đủ sâu, không sơ sài (xem D-038). Lấy dazisignature.com làm ví dụ quan sát thật về lỗi khi không có khuôn: danh sách chi nhánh lệch giữa đầu/chân trang, hai chi nhánh dùng chung một ảnh.
+
+- `standards/page-types.md` (mới): PT-A/PT-B, lý do tách, quy trình 5 bước, bảng viện cớ/cảnh báo riêng.
+- `templates/brief.md`: thêm dòng hỏi danh sách instance thật ngay từ đầu (không đoán số lượng).
+- `templates/sitemap.md`: thêm cột loại trang (PT-A/PT-B) và bảng nhóm khuôn mẫu — nguồn danh sách duy nhất cho menu/chân trang/trang danh mục.
+- `landing-page-content/SKILL.md`, `image-sourcing/SKILL.md`, `html-build/SKILL.md`: mỗi Skill thêm bước riêng cho PT-B (chốt khuôn nội dung/ảnh/HTML một lần rồi mới nhân bản theo dữ liệu thật), kèm viện cớ và dấu hiệu cảnh báo lấy đúng từ lỗi quan sát được.
+- `standards/content.md`, `standards/README.md`: nối chéo sang tiêu chuẩn mới.
+
 ## 1.4 (10/12/2026)
 
 PO hỏi ai viết alt text/mô tả ảnh trong HTML (vì HTML nay là giao diện chuẩn thật — xem D-037). Soát ra khoảng trống: không Skill nào thật sự viết alt, `html-build` phải tự suy đoán lúc dựng. Sửa:
